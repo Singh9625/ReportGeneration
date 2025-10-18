@@ -1,0 +1,74 @@
+package in.ashokit.runner;
+
+import java.time.LocalDate;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.ApplicationArguments;
+import org.springframework.boot.ApplicationRunner;
+import org.springframework.stereotype.Component;
+
+import in.ashokit.entity.CitizenPlan;
+import in.ashokit.repo.CitizenPlanRepository;
+@Component
+public class DataLoader implements ApplicationRunner {
+//this is out runner class to run the code only once when the application is getting started.
+	@Autowired
+	private CitizenPlanRepository repo;
+	@Override
+	public void run(ApplicationArguments args) throws Exception {
+		// TODO Auto-generated method stub
+		//Cash Plan data
+		CitizenPlan c1=new CitizenPlan();
+		c1.setCititzenName("John");
+		c1.setGender("Male");
+		c1.setPlanName("Cash");
+		c1.setPlanStatus("Approved");
+		c1.setPlanStartDate(LocalDate.now());
+		c1.setPlanEndDate(LocalDate.now().plusMonths(6));
+		c1.setBenefitAmt(5000.0);
+		//Deniel Record
+		CitizenPlan c2=new CitizenPlan();
+		c2.setCititzenName("Smith");
+		c2.setGender("Male");
+		c2.setPlanName("Cash");
+		c2.setPlanStatus("Deniel");
+		c2.setDenialReason("Rental Income");
+		CitizenPlan c3=new CitizenPlan();
+		c3.setCititzenName("Cathy");
+		c3.setGender("Fe-Male");
+		c3.setPlanName("Cash");
+		c3.setPlanStatus("Terminated");
+		c3.setPlanStartDate(LocalDate.now().minusMonths(4));
+		c3.setPlanEndDate(LocalDate.now().plusMonths(6));
+		c3.setBenefitAmt(5000.0);
+		c3.setTerminatedDate(LocalDate.now());
+		c3.setTerminationRsn("Employed");
+		//Food plan data
+		CitizenPlan c4=new CitizenPlan();
+		c4.setCititzenName("David");
+		c4.setGender("Male");
+		c4.setPlanName("Food");
+		c4.setPlanStatus("Approved");
+		c4.setPlanStartDate(LocalDate.now());
+		c4.setPlanEndDate(LocalDate.now().plusMonths(6));
+		c4.setBenefitAmt(4000.0);
+		//Deniel Record
+		CitizenPlan c5=new CitizenPlan();
+		c5.setCititzenName("Robert");
+		c5.setGender("Male");
+		c5.setPlanName("Food");
+		c5.setPlanStatus("Deniel");
+		c5.setDenialReason("Property Income");
+		CitizenPlan c6=new CitizenPlan();
+		c6.setCititzenName("Orlen");
+		c6.setGender("Fe-Male");
+		c6.setPlanName("Cash");
+		c6.setPlanStatus("Terminated");
+		c6.setPlanStartDate(LocalDate.now().minusMonths(4));
+		c6.setPlanEndDate(LocalDate.now().plusMonths(6));
+		c6.setBenefitAmt(5000.0);
+		c6.setTerminatedDate(LocalDate.now());
+		c6.setTerminationRsn("Employed");
+	}
+
+}

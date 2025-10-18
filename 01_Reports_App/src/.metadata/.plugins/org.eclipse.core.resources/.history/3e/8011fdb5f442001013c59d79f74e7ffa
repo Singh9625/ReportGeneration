@@ -1,0 +1,9 @@
+package in.ashokit.Rest;
+
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class CustomerRestController {
+	
+	private
+}

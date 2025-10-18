@@ -1,0 +1,18 @@
+package in.ashokit.Services;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import in.ashokit.Repo.CustomerRepo;
+
+@Service
+public class CustomerService implements CustomerRepo{
+	@Autowired
+	private CustomerRepo custRepo;
+	
+	public List<Customer> getAllCustomer(){
+	return	custRepo.findAll();
+	}
+	
+
+}

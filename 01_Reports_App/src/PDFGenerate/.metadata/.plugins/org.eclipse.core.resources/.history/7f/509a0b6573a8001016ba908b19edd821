@@ -1,0 +1,36 @@
+package com.example.demo.Service;
+
+import org.springframework.stereotype.Service;
+
+import com.example.demo.Entity.Customer;
+import com.example.demo.Repo.CustRepository;
+
+@Service
+public class CustomerService {
+	
+	private CustRepository custrepo;
+	
+	public CustomerService(CustRepository custrepository){
+		this.custrepo=custrepository;
+	}
+	
+	public void addCustomer(Customer cust) {
+		custrepo.save(cust);
+	}
+	
+	public Customer getCust(Long id) {
+	return	custrepo.getById(id);
+	}
+
+	public Customer getCustByNameAndDepartment(String name,String department) {
+		
+	Customer cust=	custrepo.getCustByCnameAndDepartment(name,department);
+	return cust;
+	}
+
+	public Customer deleteCustomer(Long id) {
+		// TODO Auto-generated method stub
+	return custrepo.deleteById(id);
+		
+	}
+}

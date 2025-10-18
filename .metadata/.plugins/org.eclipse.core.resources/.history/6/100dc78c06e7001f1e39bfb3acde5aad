@@ -1,0 +1,50 @@
+package in.ashokit.runner;
+
+import java.time.LocalDate;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.ApplicationArguments;
+import org.springframework.boot.ApplicationRunner;
+import org.springframework.stereotype.Component;
+
+import in.ashokit.entity.CitizenPlan;
+import in.ashokit.repo.CitizenPlanRepository;
+@Component
+public class DataLoader implements ApplicationRunner {
+//this is out runner class to run the code only once when the application is getting started.
+	@Autowired
+	private CitizenPlanRepository repo;
+	@Override
+	public void run(ApplicationArguments args) throws Exception {
+		// TODO Auto-generated method stub
+		//Cash Plan data
+		CitizenPlan c1=new CitizenPlan();
+		c1.setCititzenName("John");
+		c1.setGender("Male");
+		c1.setPlanName("Cash");
+		c1.setPlanStatus("Approved");
+		c1.setPlanStartDate(LocalDate.now());
+		c1.setPlanEndDate(LocalDate.now().plusMonths(6));
+		c1.setBenefitAmt(5000.0);
+		//Deniel Record
+		CitizenPlan c2=new CitizenPlan();
+		c1.setCititzenName("Smith");
+		c1.setGender("Male");
+		c1.setPlanName("Cash");
+		c1.setPlanStatus("Deniel");
+		c1.setPlanStartDate(LocalDate.now());
+		c1.setPlanEndDate(LocalDate.now().plusMonths(6));
+		c2.setDenialReason("Rental Income");
+		CitizenPlan c3=new CitizenPlan();
+		c1.setCititzenName("John");
+		c1.setGender("Male");
+		c1.setPlanName("Cash");
+		c1.setPlanStatus("Terminated");
+		c1.setPlanStartDate(LocalDate.now().minusMonths(4));
+		c1.setPlanEndDate(LocalDate.now().plusMonths(6));
+		c1.setBenefitAmt(5000.0);
+		c3.setTerminatedDate(LocalDate.now());
+		c3.setTerminationRsn("Employed");
+	}
+
+}

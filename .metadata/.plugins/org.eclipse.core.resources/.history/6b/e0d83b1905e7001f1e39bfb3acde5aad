@@ -1,0 +1,15 @@
+package in.ashokit.runner;
+
+import org.springframework.boot.ApplicationArguments;
+import org.springframework.boot.ApplicationRunner;
+import org.springframework.stereotype.Component;
+@Component
+public class DataLoader implements ApplicationRunner {
+//this is out runner class to run the code only once when the application is getting started.
+	@Override
+	public void run(ApplicationArguments args) throws Exception {
+		// TODO Auto-generated method stub
+
+	}
+
+}

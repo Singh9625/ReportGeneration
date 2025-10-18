@@ -1,0 +1,5 @@
+package in.ashokit.Models;
+
+public class Customer {
+
+}
